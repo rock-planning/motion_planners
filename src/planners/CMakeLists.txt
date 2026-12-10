@@ -48,6 +48,9 @@ add_library(abstract_planner SHARED
             ${CMAKE_CURRENT_LIST_DIR}/src/abstract/AbstractPlanner.cpp
 )
 target_link_libraries(abstract_planner ${ROBOT_MODEL_LIBRARIES})
+# headers of robot_model's dependencies need C++17 (e.g. sdformat); a minimum, also for the
+# wrappers, planner_factory and motion_planners, which link to abstract_planner
+target_compile_features(abstract_planner PUBLIC cxx_std_17)
 
 
 #store wrapper's library name
