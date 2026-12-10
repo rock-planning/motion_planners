@@ -10,7 +10,7 @@ set (PLANNERS_DIR_PATH ${CMAKE_CURRENT_LIST_DIR})
 INCLUDE(FindPkgConfig)
 
 # get basic library
-find_package(Boost COMPONENTS system filesystem program_options REQUIRED)
+find_package(Boost COMPONENTS filesystem program_options REQUIRED)
 find_package(Eigen3 REQUIRED)
 find_package(yaml-cpp REQUIRED)
 
@@ -21,7 +21,7 @@ pkg_check_modules(KINEMATICS REQUIRED kinematics_library)
 pkg_check_modules(ROBOT_MODEL REQUIRED robot_model)
 #pkg_check_modules(YAML REQUIRED yaml-cpp)  # This is not working
 
-set (DEPS_LIB ${Boost_SYSTEM_LIBRARY} ${Boost_FILESYSTEM_LIBRARY} ${Boost_PROGRAM_OPTIONS_LIBRARY} 
+set (DEPS_LIB ${Boost_FILESYSTEM_LIBRARY} ${Boost_PROGRAM_OPTIONS_LIBRARY}
               ${OROCOS_KDL_LIBRARIES} ${KDL_PARSER_LIBRARIES} ${ROBOTMODEL_LIBRARIES}
               ${COLLISION_DETECTION_LIBRARIES} ${KINEMATICS_LIBRARIES} ${YAML_LIBRARIES})
 

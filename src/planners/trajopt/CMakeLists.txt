@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.0)
+cmake_minimum_required(VERSION 3.10)
 
 project(trajopt)
 set(TRAJOPT_VERSION 0.1)
@@ -6,7 +6,7 @@ set(TRAJOPT_VERSION 0.1)
 set(TARGET_NAME ${PROJECT_NAME})
 CONFIGURE_FILE("${PROJECT_NAME}.pc.in" "${PROJECT_NAME}.pc" @ONLY)
 
-find_package(Boost COMPONENTS system filesystem program_options REQUIRED)
+find_package(Boost COMPONENTS filesystem program_options REQUIRED)
 
 find_package(Eigen3 REQUIRED)
 
@@ -44,7 +44,7 @@ add_library(trajopt SHARED
         ${TRAJOPT_PLANNER_DIR_PATH}/src/problem_description.cpp
         ${TRAJOPT_PLANNER_DIR_PATH}/src/utils.cpp
 )
-target_link_libraries(trajopt ${Boost_SYSTEM_LIBRARY} ${Boost_FILESYSTEM_LIBRARY} ${Boost_PROGRAM_OPTIONS_LIBRARY} ${YAML_LIBRARIES} trajopt_sco trajopt_utils json)
+target_link_libraries(trajopt ${Boost_FILESYSTEM_LIBRARY} ${Boost_PROGRAM_OPTIONS_LIBRARY} ${YAML_LIBRARIES} trajopt_sco trajopt_utils json)
 
 install(TARGETS ${PROJECT_NAME} DESTINATION lib)
 

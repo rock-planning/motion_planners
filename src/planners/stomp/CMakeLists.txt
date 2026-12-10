@@ -7,7 +7,7 @@ set(TARGET_NAME ${PROJECT_NAME})
 CONFIGURE_FILE("${PROJECT_NAME}.pc.in" "${PROJECT_NAME}.pc" @ONLY)
 
 #set(CMAKE_BUILD_TYPE RelWithDebInfo)
-find_package(Boost COMPONENTS system filesystem program_options REQUIRED)
+find_package(Boost COMPONENTS filesystem program_options REQUIRED)
 find_package(OpenMP REQUIRED)
 find_package(Eigen3 REQUIRED)  
 
@@ -33,7 +33,7 @@ add_library(stomp SHARED
 )
 
 #target_link_libraries(stomp ${BASE_TYPES_LIBRARIES} ${Boost_SYSTEM_LIBRARY} ${Boost_FILESYSTEM_LIBRARY} ${Boost_PROGRAM_OPTIONS_LIBRARY} ${OpenMP_CXX_FLAGS})
-target_link_libraries(stomp ${BASE_TYPES_LIBRARIES} ${Boost_SYSTEM_LIBRARY} ${Boost_FILESYSTEM_LIBRARY} ${Boost_PROGRAM_OPTIONS_LIBRARY} ${OpenMP_CXX_FLAGS})
+target_link_libraries(stomp ${BASE_TYPES_LIBRARIES} ${Boost_FILESYSTEM_LIBRARY} ${Boost_PROGRAM_OPTIONS_LIBRARY} ${OpenMP_CXX_FLAGS})
 
 #add_executable(test_stomp2d
 #  test/stomp_2d_test.cpp
