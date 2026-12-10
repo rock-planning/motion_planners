@@ -131,7 +131,8 @@ bool OmplPlanner::solveTaskInJointSpace(base::JointsTrajectory &solution, Planne
     joint_space->as<ompl::base::RealVectorStateSpace>()->setBounds(joint_space_bounds);
     ompl::base::SpaceInformationPtr  joint_space_Space_Information_ptr (new ompl::base::SpaceInformation(joint_space));
 
-    joint_space_Space_Information_ptr->setStateValidityChecker(  boost::bind( &OmplPlanner::jointSpaceStateValidChecker,this, _1) );        
+    joint_space_Space_Information_ptr->setStateValidityChecker(
+        [this](const ompl::base::State *state) { return jointSpaceStateValidChecker(state); });
 
     joint_space_Space_Information_ptr->enforceBounds( joint_space_start.get());
     joint_space_Space_Information_ptr->enforceBounds( joint_space_goal.get());
@@ -434,7 +435,8 @@ bool OmplPlanner::solveTaskInCartesianSpace(base::JointsTrajectory &solution, Pl
     cartesian_space->as<ompl::base::RealVectorStateSpace>()->setBounds(cartesian_space_bounds);
     ompl::base::SpaceInformationPtr  cartesian_space_Space_Information_ptr (new ompl::base::SpaceInformation(cartesian_space));
 
-    cartesian_space_Space_Information_ptr->setStateValidityChecker(  boost::bind( &OmplPlanner::cartesianSpaceStateValidityChecker,this, _1) );
+    cartesian_space_Space_Information_ptr->setStateValidityChecker(
+        [this](const ompl::base::State *state) { return cartesianSpaceStateValidityChecker(state); });
 
     cartesian_space_Space_Information_ptr->enforceBounds( cartesian_space_start.get());
     cartesian_space_Space_Information_ptr->enforceBounds( cartesian_space_goal.get());
