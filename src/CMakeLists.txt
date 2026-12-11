@@ -13,7 +13,7 @@ INCLUDE(FindPkgConfig)
 find_package(Eigen3 REQUIRED)
 find_package(yaml-cpp REQUIRED)
 #find_package(orocos_kdl REQUIRED)
-find_package(Boost COMPONENTS system filesystem program_options REQUIRED)
+find_package(Boost COMPONENTS filesystem program_options REQUIRED)
 pkg_check_modules(BASE_TYPES REQUIRED base-types)
 pkg_search_module(BASE_LOGGING REQUIRED base-logging)
 pkg_check_modules(OROCOS_KDL REQUIRED orocos_kdl)
@@ -44,7 +44,7 @@ set(MOTIONPLANNER_LINK_DIRS ${BASE_TYPES_LIBRARY_DIRS} ${BASE_LOGGING_LIBRARY_DI
                             ${KINEMATICS_LIBRARY_DIRS} ${COLLISION_DETECTION_LIBRARY_DIRS} ${ROBOT_MODEL_LIBRARY_DIRS}}
 )
 
-set(MOTIONPLANNER_DEP_LIBS  ${Boost_SYSTEM_LIBRARY} ${Boost_FILESYSTEM_LIBRARY} ${Boost_PROGRAM_OPTIONS_LIBRARY}
+set(MOTIONPLANNER_DEP_LIBS  ${Boost_FILESYSTEM_LIBRARY} ${Boost_PROGRAM_OPTIONS_LIBRARY}
                             ${BASE_TYPES_LIBRARIES} ${BASE_LOGGING_LIBRARIES} ${OROCOS_KDL_LIBRARIES} ${KDL_PARSER_LIBRARIES}
                             ${URDF_LIBRARIES} ${URDFHEADER_LIBRARIES} ${SRDF_LIBRARIES} ${OCTOMAP_LIBRARIES} ${KINEMATICS_LIBRARIES} 
                             ${COLLISION_DETECTION_LIBRARIES} ${ROBOT_MODEL_LIBRARIES})
@@ -67,7 +67,7 @@ foreach(include ${TRAJOPT_INCLUDE_HEADER})
     set(PKGCONFIG_EXTRA_CFLAGS "${PKGCONFIG_EXTRA_CFLAGS} -I${include}")
 endforeach()
 #set(PKGCONFIG_EXTRA_LIBS "${Boost_SYSTEM_LIBRARY} ${Boost_FILESYSTEM_LIBRARY} ${Boost_PROGRAM_OPTIONS_LIBRARY}")
-set(PKGCONFIG_EXTRA_LIBS "-lboost_system -lboost_filesystem -lboost_program_options -lyaml-cpp")
+set(PKGCONFIG_EXTRA_LIBS "-lboost_filesystem -lboost_program_options -lyaml-cpp")
 set(PROJECT_DESCRIPTION "A framework for motion planning.")
 # now we add all the required libraries in PKGCONFIG_REQUIRES macro
 list(APPEND PKGCONFIG_REQUIRES base-types)

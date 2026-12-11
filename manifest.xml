@@ -5,7 +5,7 @@
     <author>Sankaranarayanan Natarajan/sankar.natarajan@dfki.de</author>
     <!-- Use the short version name from:https://spdx.org/licenses/ -->
     <license>BSD-3-Clause</license>
-    <url>https://git.hb.dfki.de/dfki-planning/motion_planners.git</url>
+    <url>https://github.com/rock-planning/motion_planners</url>
     <logo>http://</logo>
     <depend package="base/cmake" />
     <depend package="base/types" />
